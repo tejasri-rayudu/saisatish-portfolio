@@ -1,0 +1,52 @@
+/* Used by every page: pushes the content below the floating navbar */
+.page {
+  min-height: 100vh;
+  padding: 8.5rem 0 3rem;
+}
+
+/* ----- Filter buttons ----- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.filter {
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--soft);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.filter:hover {
+  color: #fff;
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.filter.active {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: #04152d;
+}
+
+/* ----- Project grid ----- */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.works-note {
+  color: var(--soft);
+  padding: 1rem 0;
+}
+
+.works-error {
+  color: #fca5a5;
+}

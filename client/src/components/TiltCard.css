@@ -1,0 +1,62 @@
+/* The turn. --rx and --ry are set by TiltCard.jsx as the cursor moves.
+   Written as .tilt.tilt so it wins over each card's own hover style. */
+.tilt.tilt {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, border-color 0.3s, box-shadow 0.3s;
+  will-change: transform;
+}
+
+.tilt.tilt:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translateY(-8px) scale(1.03);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(56, 189, 248, 0.18);
+}
+
+/* Light shine that follows the cursor */
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.2),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.tilt:hover::after {
+  opacity: 1;
+}
+
+/* Put these classes on anything inside a card to make it float forward.
+   z3 floats the most, z1 the least. */
+.tilt-z1 {
+  transform: translateZ(22px);
+}
+
+.tilt-z2 {
+  transform: translateZ(38px);
+}
+
+.tilt-z3 {
+  transform: translateZ(55px);
+}
+
+/* No tilt for people who turned off motion */
+@media (prefers-reduced-motion: reduce) {
+  .tilt.tilt,
+  .tilt.tilt:hover {
+    transform: none;
+  }
+  .tilt-z1,
+  .tilt-z2,
+  .tilt-z3 {
+    transform: none;
+  }
+}

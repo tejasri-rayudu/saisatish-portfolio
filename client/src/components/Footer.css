@@ -1,0 +1,136 @@
+.footer {
+  position: relative;
+  margin-top: 4rem;
+  padding-top: 3.5rem;
+  background: #0a1b36;
+}
+
+/* Glowing line along the top */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #a78bfa, #f472b6, transparent);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.footer h4 {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+}
+
+.footer h5 {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+
+.footer-brand p {
+  margin: 0 0 1rem;
+  max-width: 24rem;
+  color: var(--soft);
+}
+
+.footer-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.1);
+  color: #86efac;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.footer-live i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+}
+
+.footer-links {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.footer-links a {
+  width: max-content;
+  color: var(--soft);
+  text-decoration: none;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.footer-links a:hover {
+  color: #fff;
+  transform: translateX(5px);
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.footer-socials a {
+  padding: 0.45rem 1.2rem;
+  border: 1px solid #3b4d73;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.footer-socials a:hover {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: #04152d;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  padding-top: 1.4rem;
+  padding-bottom: 1.6rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 760px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-brand p {
+    margin-inline: auto;
+  }
+
+  .footer-links {
+    justify-items: center;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+}

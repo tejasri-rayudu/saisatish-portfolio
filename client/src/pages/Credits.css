@@ -1,0 +1,142 @@
+/* ----- Heading ----- */
+.cr-head {
+  max-width: 760px;
+  margin-bottom: 2.5rem;
+}
+
+.cr-tag {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #9defff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cr-head h1 {
+  margin: 1rem 0 0.8rem;
+  font-size: clamp(2.2rem, 6.5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.cr-head h1 span {
+  background: linear-gradient(90deg, #38bdf8, #a78bfa 55%, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cr-head p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 1.1rem;
+}
+
+/* ----- Numbers ----- */
+.cr-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.cr-stats div {
+  min-width: 150px;
+  padding: 1.1rem 1.6rem;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.cr-stats strong {
+  display: block;
+  font-size: 2.4rem;
+  line-height: 1.05;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cr-stats span {
+  color: var(--soft);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* ----- Moving strip of titles ----- */
+.cr-marquee {
+  margin: 0 0 3rem;
+  overflow: hidden;
+  padding: 0.9rem 0;
+  background: #06122e;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.cr-track {
+  display: flex;
+  gap: 2.2rem;
+  width: max-content;
+  white-space: nowrap;
+  animation: cr-slide 40s linear infinite;
+  color: var(--soft);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.cr-track b {
+  margin-left: 2.2rem;
+  color: var(--sky);
+  font-weight: 400;
+}
+
+.cr-marquee:hover .cr-track {
+  animation-play-state: paused;
+}
+
+@keyframes cr-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ----- Closing panel ----- */
+.cr-cta {
+  margin-top: 5rem;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  border-radius: 28px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22), transparent 65%),
+    radial-gradient(circle at 50% 100%, rgba(167, 139, 250, 0.2), transparent 65%), var(--panel);
+}
+
+.cr-cta h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+.cr-cta p {
+  margin: 0 auto 1.75rem;
+  max-width: 30rem;
+  color: var(--soft);
+}
+
+@media (max-width: 560px) {
+  .cr-stats div {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.9rem 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-track {
+    animation: none;
+  }
+}
