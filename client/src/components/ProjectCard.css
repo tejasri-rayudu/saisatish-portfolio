@@ -1,0 +1,171 @@
+.pcard {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  /* The 3D turn: --rx and --ry are set by ProjectCard.jsx as the cursor moves */
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, border-color 0.3s, box-shadow 0.3s;
+  will-change: transform;
+}
+
+.pcard:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translateY(-8px) scale(1.03);
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(56, 189, 248, 0.2);
+}
+
+/* Light shine that follows the cursor */
+.pcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.22),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.pcard:hover::after {
+  opacity: 1;
+}
+
+/* ----- Picture area: tall box, the whole picture is always visible ----- */
+.pcard-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 19px 19px 0 0;
+  background: linear-gradient(135deg, #16335f, #0b1f3d);
+}
+
+/* A blurred copy of the picture fills any empty space around it */
+.pcard-media::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(0.55);
+}
+
+.pcard-media img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* shows the full picture, nothing is cut */
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pcard:hover .pcard-media img {
+  transform: scale(1.04);
+}
+
+/* Shown when a project has no picture yet */
+.pcard-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pcard-prep {
+  background: radial-gradient(circle at 70% 30%, #a78bfa, #6366f1 35%, transparent 68%), #0b0f2e;
+}
+
+.pcard-roto {
+  background: radial-gradient(circle at 30% 70%, #38bdf8, #1b5cff 35%, transparent 68%), #06122e;
+}
+
+.pcard-paint {
+  background: radial-gradient(circle at 75% 70%, #f472b6, #a855f7 35%, transparent 68%), #0b1030;
+}
+
+.pcard-other {
+  background: linear-gradient(135deg, #1e3a8a, #0b1f3d);
+}
+
+/* ----- Floating category tag ----- */
+.pcard-category {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 2;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(4, 21, 45, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #9defff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transform: translateZ(55px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* ----- Text area ----- */
+.pcard-body {
+  padding: 1.25rem 1.4rem 1.5rem;
+  transform-style: preserve-3d;
+}
+
+.pcard-body h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  color: #fff;
+  transform: translateZ(38px);
+}
+
+.pcard-meta {
+  margin: 0 0 0.9rem;
+  color: var(--soft);
+  font-size: 0.92rem;
+  transform: translateZ(26px);
+}
+
+.pcard-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  transform: translateZ(18px);
+}
+
+.pcard-tools span {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #9defff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* No tilt for people who turned off motion */
+@media (prefers-reduced-motion: reduce) {
+  .pcard,
+  .pcard:hover {
+    transform: none;
+  }
+  .pcard-category,
+  .pcard-body h3,
+  .pcard-meta,
+  .pcard-tools {
+    transform: none;
+  }
+}

@@ -1,0 +1,213 @@
+/* ----- Service cards ----- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+  margin-bottom: 5rem;
+}
+
+.service-card {
+  padding: 2.2rem;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+.service-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 1.4rem;
+  border-radius: 18px;
+  color: #fff;
+}
+
+.service-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.service-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.7rem;
+}
+
+.service-card p {
+  margin: 0 0 1.4rem;
+  color: var(--soft);
+}
+
+.service-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.service-card li {
+  position: relative;
+  padding-left: 1.9rem;
+  color: #e2e8f0;
+}
+
+.service-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* Roto: blue and violet */
+.service-roto {
+  background: radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.22), transparent 55%), var(--panel);
+}
+
+.service-roto:hover {
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 20px 50px rgba(56, 189, 248, 0.15);
+}
+
+.service-roto .service-icon {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.45);
+}
+
+.service-roto h3 {
+  color: #7dd3fc;
+}
+
+.service-roto li::before {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+/* Paint: pink and orange */
+.service-paint {
+  background: radial-gradient(circle at 100% 0%, rgba(244, 114, 182, 0.22), transparent 55%), var(--panel);
+}
+
+.service-paint:hover {
+  border-color: rgba(244, 114, 182, 0.7);
+  box-shadow: 0 20px 50px rgba(244, 114, 182, 0.15);
+}
+
+.service-paint .service-icon {
+  background: linear-gradient(135deg, #f472b6, #fb923c);
+  box-shadow: 0 8px 24px rgba(244, 114, 182, 0.45);
+}
+
+.service-paint h3 {
+  color: #f9a8d4;
+}
+
+.service-paint li::before {
+  background: rgba(244, 114, 182, 0.2);
+  color: #f9a8d4;
+}
+
+/* ----- How I work ----- */
+.services-heading {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  letter-spacing: -0.02em;
+}
+
+.services-heading span {
+  color: var(--sky);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 5rem;
+}
+
+.step {
+  padding: 1.6rem;
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #a78bfa);
+  color: #04152d;
+  font-weight: 800;
+}
+
+.step h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.step p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+/* ----- Call to action ----- */
+.services-cta {
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  border-radius: 28px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22), transparent 65%),
+    radial-gradient(circle at 50% 100%, rgba(167, 139, 250, 0.18), transparent 65%), var(--panel);
+}
+
+.services-cta h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+.services-cta p {
+  margin: 0 auto 1.75rem;
+  max-width: 30rem;
+  color: var(--soft);
+}
+/* Prep: violet */
+.service-prep {
+  background: radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.22), transparent 55%), var(--panel);
+}
+
+.service-prep:hover {
+  border-color: rgba(167, 139, 250, 0.7);
+  box-shadow: 0 20px 50px rgba(167, 139, 250, 0.15);
+}
+
+.service-prep .service-icon {
+  background: linear-gradient(135deg, #a78bfa, #6366f1);
+  box-shadow: 0 8px 24px rgba(167, 139, 250, 0.45);
+}
+
+.service-prep h3 {
+  color: #c4b5fd;
+}
+
+.service-prep li::before {
+  background: rgba(167, 139, 250, 0.2);
+  color: #c4b5fd;
+}

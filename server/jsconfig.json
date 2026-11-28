@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "forceConsistentCasingInFileNames": false,
+    "module": "ESNext",
+    "target": "ES2022"
+  },
+  "include": ["**/*.js"],
+  "exclude": ["node_modules"]
+}
