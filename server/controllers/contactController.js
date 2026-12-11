@@ -13,15 +13,12 @@ export const sendMessage = async (req, res) => {
 
   const saved = await Message.create({ name, email, subject, message });
 
-  try {
-    await sendEmail({
-      subject: `New portfolio message from ${name}`,
-      text: `From: ${name} <${email}>\nSubject: ${subject || "-"}\n\n${message}`,
-      replyTo: email,
-    });
-  } catch (err) {
-    console.log("Email not sent:", err.message);
-  }
+  // Send the email in the background, so the visitor does not wait for it
+  sendEmail({
+    subject: `New portfolio message from ${name}`,
+    text: `From: ${name} <${email}>\nSubject: ${subject || "-"}\n\n${message}`,
+    replyTo: email,
+  }).catch((err) => console.log("Email not sent:", err.message));
 
   res.status(201).json({ message: "Message sent. Thank you!", id: saved._id });
 };
