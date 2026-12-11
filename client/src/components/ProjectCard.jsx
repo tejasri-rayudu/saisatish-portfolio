@@ -1,10 +1,11 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { imageUrl } from "../services/api.js";
 import "./ProjectCard.css";
 
 export default function ProjectCard({ project }) {
   const { slug, title, category, role, year, tools = [] } = project;
+  const [broken, setBroken] = useState(false); // true when the picture file is missing
 
   // The best picture to show on the card
   const thumbnail =
@@ -13,6 +14,8 @@ export default function ProjectCard({ project }) {
     project.beforeImage ||
     (project.gallery && project.gallery[0]) ||
     "";
+
+  const showImage = Boolean(thumbnail) && !broken;
 
   const cardRef = useRef(null);
 
@@ -51,11 +54,16 @@ export default function ProjectCard({ project }) {
       <div
         className={`pcard-media pcard-${(category || "Other").toLowerCase()}`}
         style={
-          thumbnail ? { "--img": `url("${imageUrl(thumbnail)}")` } : undefined
+          showImage ? { "--img": `url("${imageUrl(thumbnail)}")` } : undefined
         }
       >
-        {thumbnail ? (
-          <img src={imageUrl(thumbnail)} alt={title} loading="lazy" />
+        {showImage ? (
+          <img
+            src={imageUrl(thumbnail)}
+            alt={title}
+            loading="lazy"
+            onError={() => setBroken(true)}
+          />
         ) : (
           <span className="pcard-placeholder">{title}</span>
         )}

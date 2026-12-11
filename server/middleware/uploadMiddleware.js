@@ -1,30 +1,21 @@
 import multer from "multer";
-import path from "path";
-import { fileURLToPath } from "url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// Allow pictures and videos only
+const allowed = /^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|quicktime))$/;
 
-// Where to save the image and what to name it
-const storage = multer.diskStorage({
-  destination: path.join(__dirname, "..", "uploads"),
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    cb(null, `${Date.now()}-${Math.round(Math.random() * 1e6)}${ext}`);
-  },
-});
-
-// Only allow image files
 const fileFilter = (req, file, cb) => {
-  if (/image\/(jpeg|png|webp|gif)/.test(file.mimetype)) {
-    cb(null, true);
-  } else {
-    cb(new Error("Only JPG, PNG, WEBP or GIF images are allowed"));
-  }
+  if (allowed.test(file.mimetype)) cb(null, true);
+  else
+    cb(
+      new Error(
+        "Only JPG, PNG, WEBP, GIF pictures or MP4, WEBM, MOV videos are allowed"
+      )
+    );
 };
 
-// Maximum size is 5 MB
+// The file is kept in memory and sent straight to Cloudinary
 export const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   fileFilter,
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: 100 * 1024 * 1024 }, // 100 MB
 });

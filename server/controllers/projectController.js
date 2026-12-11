@@ -1,3 +1,4 @@
+import { v2 as cloudinary } from "cloudinary";
 import Project from "../models/Project.js";
 
 const slugify = (text) =>
@@ -55,8 +56,37 @@ export const deleteProject = async (req, res) => {
   res.json({ message: "Project deleted" });
 };
 
-// Upload an image (admin only)
-export const uploadImage = (req, res) => {
-  if (!req.file) return res.status(400).json({ message: "No image uploaded" });
-  res.status(201).json({ url: `/uploads/${req.file.filename}` });
+// Upload a picture or video to Cloudinary (admin only)
+export const uploadImage = async (req, res) => {
+  if (!req.file) return res.status(400).json({ message: "No file uploaded" });
+
+  const { CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET } =
+    process.env;
+
+  if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_API_KEY || !CLOUDINARY_API_SECRET) {
+    return res
+      .status(500)
+      .json({ message: "Cloudinary is not set up on the server" });
+  }
+
+  cloudinary.config({
+    cloud_name: CLOUDINARY_CLOUD_NAME,
+    api_key: CLOUDINARY_API_KEY,
+    api_secret: CLOUDINARY_API_SECRET,
+    secure: true,
+  });
+
+  try {
+    const result = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        { folder: "vfx-portfolio", resource_type: "auto" },
+        (error, uploaded) => (error ? reject(error) : resolve(uploaded))
+      );
+      stream.end(req.file.buffer);
+    });
+
+    res.status(201).json({ url: result.secure_url });
+  } catch (error) {
+    res.status(500).json({ message: error.message || "Upload failed" });
+  }
 };
