@@ -1,171 +1,134 @@
-/* ----- Film-strip banner ----- */
-.cr-banner {
+/* ----- Ticket header ----- */
+.cr-ticket {
+  --stub: 150px; /* width of the coloured part on the left */
   position: relative;
   display: flex;
-  align-items: center;
-  gap: 1.4rem;
-  margin-bottom: 1.9rem;
-  padding: 2.1rem 1.8rem;
-  border-radius: 22px;
+  margin-bottom: 2.2rem;
+  border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(167, 139, 250, 0.4);
-  background:
-    linear-gradient(120deg, rgba(56, 189, 248, 0.18), rgba(167, 139, 250, 0.16) 50%, rgba(244, 114, 182, 0.16)),
-    var(--panel);
+  background: var(--panel);
+  border: 1px solid var(--line);
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
 }
 
-/* Film holes along the top and the bottom edge */
-.cr-banner::before,
-.cr-banner::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 9px;
-  background: linear-gradient(90deg, transparent 0 9px, rgba(148, 163, 184, 0.5) 9px 19px, transparent 19px 28px)
-    repeat-x left center / 28px 9px;
-  pointer-events: none;
-}
-
-.cr-banner::before {
-  top: 7px;
-}
-
-.cr-banner::after {
-  bottom: 7px;
-}
-
-/* Spinning film reel */
-.cr-reel {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  color: #9defff;
-  background: rgba(4, 21, 45, 0.7);
-  border: 1px solid rgba(56, 189, 248, 0.5);
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.3);
-}
-
-.cr-reel svg {
-  width: 38px;
-  height: 38px;
-  animation: cr-spin 14s linear infinite;
-}
-
-@keyframes cr-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* "Now showing" label */
-.cr-live {
-  display: inline-flex;
+/* Coloured stub with the number of titles */
+.cr-stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.45rem;
-  padding: 0.2rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(4, 21, 45, 0.75);
-  border: 1px solid rgba(244, 114, 182, 0.5);
-  color: #f9a8d4;
-  font-size: 0.78rem;
+  flex: none;
+  width: var(--stub);
+  padding: 1.4rem 0.8rem;
+  text-align: center;
+  color: #04152d;
+  background: linear-gradient(160deg, #38bdf8, #a78bfa 55%, #f472b6);
+  border-right: 2px dashed rgba(4, 21, 45, 0.45);
+}
+
+.cr-stub b {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.cr-stub small {
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
-.cr-live i {
-  width: 8px;
-  height: 8px;
+/* The two half-circle cut-outs on the dashed line */
+.cr-notch {
+  position: absolute;
+  left: calc(var(--stub) - 13px);
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: #ef4444;
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
-  animation: cr-blink 1.6s ease-in-out infinite;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  z-index: 2;
 }
 
-@keyframes cr-blink {
-  50% {
-    opacity: 0.25;
-  }
+.cr-notch-top {
+  top: -14px;
 }
 
-.cr-banner-text h1 {
-  margin: 0 0 0.3rem;
-  font-size: clamp(1.55rem, 4vw, 2.4rem);
+.cr-notch-bottom {
+  bottom: -14px;
+}
+
+.cr-main {
+  flex: 1;
+  min-width: 0;
+  padding: 1.4rem 1.7rem;
+}
+
+.cr-now {
+  display: inline-block;
+  color: #f9a8d4;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.cr-main h1 {
+  margin: 0.35rem 0 0.4rem;
+  font-size: clamp(1.5rem, 3.8vw, 2.5rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-/* Heading colours that slowly move */
-.cr-banner-text h1 span {
-  background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6, #fb923c, #38bdf8);
-  background-size: 250% 100%;
+.cr-main h1 span {
+  background: linear-gradient(90deg, #38bdf8, #a78bfa 55%, #f472b6);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: cr-shift 7s linear infinite;
 }
 
-@keyframes cr-shift {
-  to {
-    background-position: 250% 0;
-  }
-}
-
-.cr-banner-text p {
+.cr-main p {
   margin: 0;
   color: #cbd5e1;
 }
 
-/* ----- Closing panel ----- */
-.cr-cta {
-  margin-top: 4rem;
-  padding: 3rem 1.5rem;
-  text-align: center;
-  border-radius: 28px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22), transparent 65%),
-    radial-gradient(circle at 50% 100%, rgba(167, 139, 250, 0.2), transparent 65%), var(--panel);
+/* ----- Closing line ----- */
+.cr-end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
 }
 
-.cr-cta h2 {
-  margin: 0 0 0.6rem;
-  font-size: clamp(1.7rem, 5vw, 2.4rem);
-  letter-spacing: -0.02em;
+.cr-end p {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 1.15rem;
+  font-weight: 600;
 }
 
-.cr-cta p {
-  margin: 0 auto 1.75rem;
-  max-width: 30rem;
-  color: var(--soft);
-}
-
+/* ----- Phones ----- */
 @media (max-width: 560px) {
-  .cr-banner {
-    gap: 1rem;
-    padding: 1.9rem 1.2rem;
+  .cr-ticket {
+    --stub: 96px;
   }
 
-  .cr-reel {
-    width: 48px;
-    height: 48px;
+  .cr-stub {
+    padding: 1rem 0.4rem;
   }
 
-  .cr-reel svg {
-    width: 30px;
-    height: 30px;
+  .cr-main {
+    padding: 1.1rem 1.1rem;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .cr-reel svg,
-  .cr-live i,
-  .cr-banner-text h1 span {
-    animation: none;
+  .cr-end {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
