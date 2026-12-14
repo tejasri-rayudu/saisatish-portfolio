@@ -4,29 +4,6 @@ import CreditsList from "../components/CreditsList.jsx";
 import { fetchCredits } from "../services/api.js";
 import "./Credits.css";
 
-// A number that counts up when the page opens
-function Counter({ to }) {
-  const [n, setN] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setN(to);
-      return;
-    }
-    let frame;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min((now - start) / 1200, 1);
-      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [to]);
-
-  return <>{n}</>;
-}
-
 export default function Credits() {
   const [credits, setCredits] = useState(null); // null = still loading
 
@@ -37,58 +14,36 @@ export default function Credits() {
   }, []);
 
   const list = credits || [];
-  const count = (type) => list.filter((c) => c.type === type).length;
-
-  const stats = [
-    { label: "Credits", value: list.length },
-    { label: "Films", value: count("Film") },
-    { label: "Series", value: count("Series") },
-    { label: "Ads", value: count("Ad") },
-  ].filter((s, i) => i === 0 || s.value > 0);
-
-  const titles = list.map((c) => c.title);
 
   return (
     <main className="page credits">
       <div className="container">
-        <header className="cr-head">
-          <span className="cr-tag">Credits</span>
-          <h1>
-            Films and series I have <span>worked on</span>
-          </h1>
-          <p>
-            Click a poster to see the credits screen with my name on it.
-          </p>
+        {/* ----- Film-strip banner ----- */}
+        <header className="cr-banner">
+          <span className="cr-reel" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <circle cx="12" cy="12" r="9.5" />
+              <circle cx="12" cy="12" r="1.8" />
+              <circle cx="12" cy="6.4" r="1.4" />
+              <circle cx="17.3" cy="10.2" r="1.4" />
+              <circle cx="15.3" cy="16.4" r="1.4" />
+              <circle cx="8.7" cy="16.4" r="1.4" />
+              <circle cx="6.7" cy="10.2" r="1.4" />
+            </svg>
+          </span>
+
+          <div className="cr-banner-text">
+            <span className="cr-live">
+              <i /> Now showing
+            </span>
+            <h1>
+              Films and series I have <span>worked on</span>
+            </h1>
+            <p>Click a poster to see the credits screen with my name on it.</p>
+          </div>
         </header>
 
-        {list.length > 0 && (
-          <div className="cr-stats">
-            {stats.map((s) => (
-              <div key={s.label}>
-                <strong>
-                  <Counter to={s.value} />
-                </strong>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Moving strip of film titles */}
-      {titles.length >= 3 && (
-        <div className="cr-marquee" aria-hidden="true">
-          <div className="cr-track">
-            {[...titles, ...titles].map((t, i) => (
-              <span key={i}>
-                {t} <b>✦</b>
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div className="container">
+        {/* ----- Filters and poster cards (unchanged) ----- */}
         {credits === null && <p className="works-note">Loading credits...</p>}
 
         {credits && list.length === 0 && (
